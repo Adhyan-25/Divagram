@@ -1,0 +1,80 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Fonts are bundled with the app (no internet needed at a demo). SIL Open Font License, see assets/fonts.
+   Urbanist sets the text; Inter only supplies the ₹ sign, which Urbanist does not have. */
+@font-face { font-family: "Urbanist"; font-style: normal; font-display: swap; font-weight: 100 900; src: url("../assets/fonts/urbanist-latin-wght-normal.woff2") format("woff2-variations"); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family: "Inter"; font-style: normal; font-display: swap; font-weight: 100 900; src: url("../assets/fonts/inter-latin-ext-wght-normal.woff2") format("woff2-variations"); unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+
+/* Deep green, lime and near-white. Change a colour here and it changes everywhere. */
+:root {
+  --canvas: #fbfbfd;       /* page background */
+  --surface: #ffffff;      /* cards */
+  --sidebar: #ecf4e9;      /* sidebar and icon tiles */
+  --soft: #f3f7f1;         /* quiet fills: hover, tracks, table heads */
+  --ink: #1f2523;          /* text and numbers */
+  --heading: #1a4239;      /* page titles */
+  --muted: #6b716e;        /* secondary text */
+  --line: #ececef;         /* borders and dividers */
+  --brand: #1f4842;        /* the deep green: buttons, active states, hero card */
+  --brand-strong: #163631; /* hover / pressed */
+  --brand-deep: #1f4842;   /* dark panels */
+  --brand-soft: #e4efe0;   /* selected rows, light badges */
+  --lime: #bcf49d;         /* the accent: active nav, selected toggles, progress, trends */
+  --good: #2c6a2b; --good-soft: #d9f6c6;
+  --warn: #8a5a00; --warn-soft: #fbefcf;
+  --bad: #c2414d;  --bad-soft: #fde3e5;
+  /* RGB channels so Tailwind opacity modifiers (e.g. bg-brand/10) work */
+  --canvas-rgb: 251 251 253; --surface-rgb: 255 255 255; --sidebar-rgb: 236 244 233; --soft-rgb: 243 247 241; --ink-rgb: 31 37 35; --heading-rgb: 26 66 57;
+  --muted-rgb: 107 113 110; --line-rgb: 236 236 239; --brand-rgb: 31 72 66; --brand-strong-rgb: 22 54 49; --brand-deep-rgb: 31 72 66; --brand-soft-rgb: 228 239 224;
+  --lime-rgb: 188 244 157; --good-rgb: 44 106 43; --good-soft-rgb: 217 246 198; --warn-rgb: 138 90 0; --warn-soft-rgb: 251 239 207; --bad-rgb: 194 65 77; --bad-soft-rgb: 253 227 229;
+}
+
+html { background: var(--canvas); }
+body { margin: 0; background: var(--canvas); color: var(--ink); font-family: "Urbanist", "Inter", system-ui, sans-serif; font-size: 15px; font-weight: 500; line-height: 1.55; -webkit-font-smoothing: antialiased; }
+h1 { font-weight: 700; letter-spacing: -0.01em; color: var(--heading); }
+h2, h3 { font-weight: 700; letter-spacing: -0.005em; color: var(--ink); }
+.num { font-variant-numeric: tabular-nums; }
+:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; border-radius: 10px; }
+::selection { background: rgb(var(--lime-rgb) / 0.6); }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
+
+/* Dropdown open: a quick, small pop (respects reduced motion above) */
+@keyframes dvPop { from { opacity: 0; transform: translateY(-4px) scale(0.98); } to { opacity: 1; transform: none; } }
+
+/* Sliders: deep green thumb on a pale green track */
+input[type="range"] { -webkit-appearance: none; appearance: none; height: 6px; border-radius: 999px; background: var(--sidebar); cursor: pointer; }
+input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 18px; height: 18px; border-radius: 50%; background: var(--brand); border: 3px solid var(--lime); }
+input[type="range"]::-moz-range-thumb { width: 14px; height: 14px; border-radius: 50%; background: var(--brand); border: 3px solid var(--lime); }
+input[type="range"]::-moz-range-track { height: 6px; border-radius: 999px; background: var(--sidebar); }
+input[type="range"]:focus-visible { outline-offset: 6px; }
+
+/* Charts (Recharts): labels wear text colours, axes stay quiet */
+.recharts-cartesian-axis-tick-value { fill: var(--muted); font-weight: 500; }
+.recharts-cartesian-axis-line, .recharts-cartesian-axis-tick-line { stroke: var(--line); }
+.recharts-legend-item-text { color: var(--ink) !important; font-size: 13px; font-weight: 600; }
+.recharts-default-tooltip { border-radius: 12px !important; border: 1px solid var(--line) !important; box-shadow: 0 12px 28px -14px rgb(31 72 66 / 0.35); padding: 8px 12px !important; }
+.recharts-tooltip-label { color: var(--ink); font-weight: 700; }
+
+/* Date inputs: tint the native calendar icon green */
+input[type="date"]::-webkit-calendar-picker-indicator { cursor: pointer; opacity: 0.6; filter: invert(23%) sepia(18%) saturate(1200%) hue-rotate(120deg); }
+
+@layer components {
+  .card { @apply rounded-card border border-line bg-surface; }
+  .field { @apply w-full rounded-xl border border-line bg-surface px-3.5 py-2.5 text-[15px] font-medium text-ink transition placeholder:font-normal placeholder:text-muted/60 hover:border-brand/30 focus:border-brand focus:outline-none focus:ring-4 focus:ring-lime/50; }
+  .field:disabled { @apply cursor-not-allowed bg-soft text-muted; }
+  .field[aria-invalid="true"] { @apply border-bad/60 focus:ring-bad/15; }
+  .label { @apply mb-1.5 block text-[13.5px] font-semibold text-ink; }
+  .hint { @apply mt-1.5 text-[12.5px] leading-snug text-muted; }
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-[14px] font-bold transition disabled:cursor-not-allowed disabled:opacity-50; }
+  .btn-primary { @apply bg-brand text-white hover:bg-brand-strong; }
+  .btn-quiet { @apply border border-line bg-surface text-ink hover:border-brand/30 hover:bg-soft; }
+  .btn-danger { @apply border border-bad/30 bg-surface text-bad hover:bg-bad-soft; }
+  /* Table heads sit on a pale green band with rounded ends */
+  .th { @apply bg-soft px-3 py-2.5 text-left text-[12.5px] font-semibold text-muted first:rounded-l-xl last:rounded-r-xl; }
+  .td { @apply px-3 py-3 align-top text-[14px]; }
+  .pill { @apply inline-flex items-center gap-1 whitespace-nowrap rounded-full px-2.5 py-0.5 text-[12.5px] font-bold; }
+  .icon-tile { @apply grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-sidebar text-brand; }
+  .link { @apply font-semibold text-brand underline-offset-4 hover:underline; }
+}
