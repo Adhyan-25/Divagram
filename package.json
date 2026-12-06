@@ -1,6 +1,7 @@
 {
   "name": "divagram",
   "private": true,
+  "type": "module",
   "version": "1.0.0",
   "description": "Divagram - personal financial decision and smart relocation platform",
   "workspaces": ["server", "client"],
