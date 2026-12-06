@@ -13,7 +13,7 @@ Open the page and choose **Load the demo profile**. No database, API key or acco
 
 ## Vercel demo
 
-The Vercel deployment serves the app and its API together. It starts with Ananya's synthetic demo profile and the bundled relocation data, so the decision and relocation tools work without an external database. The serverless demo store is temporary: profile edits can reset when Vercel starts a fresh function instance. Configure MongoDB for durable saved profiles.
+The Vercel deployment serves the app and its API together. Its serverless API runs the same financial and relocation engines as the local server and starts with Ananya's synthetic demo profile plus the bundled relocation data, so the decision and relocation tools work without an external database. The serverless demo store is temporary: profile edits can reset when Vercel starts a fresh function instance. Configure MongoDB for durable saved profiles.
 For development with hot reload use `npm run dev` (web on :5173, API on :4000).
 
 ## Why it is different
