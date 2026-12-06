@@ -12,7 +12,11 @@ export default function Layout() {
   const { pathname } = useLocation();
   const [open, setOpen] = useState(false);
   const [theme, setTheme] = useState<"light" | "dark">(() => {
-    try { return localStorage.getItem("divagram-theme") === "dark" ? "dark" : "light"; }
+    try {
+      const requested = new URLSearchParams(window.location.search).get("theme");
+      if (requested === "dark" || requested === "light") return requested;
+      return localStorage.getItem("divagram-theme") === "dark" ? "dark" : "light";
+    }
     catch { return "light"; }
   });
   const { ready, error } = useProfile();
