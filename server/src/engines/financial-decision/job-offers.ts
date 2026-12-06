@@ -1,6 +1,6 @@
-import type { FinancialProfile } from "../../domain/types";
-import { clamp, inr, round2, safeDiv } from "../../domain/money";
-import { runScenario, type ScenarioResult } from "../scenario-simulator/run";
+import type { FinancialProfile } from "../../domain/types.js";
+import { clamp, inr, round2, safeDiv } from "../../domain/money.js";
+import { runScenario, type ScenarioResult } from "../scenario-simulator/run.js";
 
 /** Pay terms are kept apart on purpose: CTC is not gross, gross is not take-home, and variable pay is not guaranteed. */
 export interface JobOffer {

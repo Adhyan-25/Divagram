@@ -1,6 +1,6 @@
 import { z } from "zod";
-import { DISCRETIONARY_KEYS, ESSENTIAL_KEYS } from "../domain/types";
-import { parseISODate } from "../domain/money";
+import { DISCRETIONARY_KEYS, ESSENTIAL_KEYS } from "../domain/types.js";
+import { parseISODate } from "../domain/money.js";
 
 export const money = z.number({ invalid_type_error: "Enter a number" }).finite().min(0, "Cannot be negative").max(1e10, "Too large");
 export const pct = z.number().finite().min(0).max(200);

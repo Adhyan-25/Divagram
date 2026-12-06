@@ -1,4 +1,4 @@
-import type { Debt, Essentials, FinancialProfile, Goal } from "../../domain/types";
+import type { Debt, Essentials, FinancialProfile, Goal } from "../../domain/types.js";
 
 /** Hypothetical changes. They are applied to a COPY of the profile; the saved profile is never mutated. */
 export interface ScenarioOverrides {

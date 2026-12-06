@@ -1,12 +1,12 @@
-import type { FinancialProfile } from "../../domain/types";
-import { REPLACEABLE_ESSENTIALS } from "../../domain/types";
-import { DomainError } from "../../domain/errors";
-import { inr, round2, sum } from "../../domain/money";
-import { mid, addRanges, roundRange, type Range } from "../../domain/ranges";
-import { runScenario, type ScenarioResult } from "../scenario-simulator/run";
-import { summariseEvidence, type EvidenceSummary } from "./evidence";
-import type { AccommodationType, Hub, Level, Location, SafetyRating, TransportMode } from "./types";
-import { ACCOMMODATION_LABELS, ACCOMMODATION_TYPES, SAFETY_LABELS, SAFETY_SCORE, TRANSPORT_LABELS } from "./types";
+import type { FinancialProfile } from "../../domain/types.js";
+import { REPLACEABLE_ESSENTIALS } from "../../domain/types.js";
+import { DomainError } from "../../domain/errors.js";
+import { inr, round2, sum } from "../../domain/money.js";
+import { mid, addRanges, roundRange, type Range } from "../../domain/ranges.js";
+import { runScenario, type ScenarioResult } from "../scenario-simulator/run.js";
+import { summariseEvidence, type EvidenceSummary } from "./evidence.js";
+import type { AccommodationType, Hub, Level, Location, SafetyRating, TransportMode } from "./types.js";
+import { ACCOMMODATION_LABELS, ACCOMMODATION_TYPES, SAFETY_LABELS, SAFETY_SCORE, TRANSPORT_LABELS } from "./types.js";
 
 export interface RelocationConstraints {
   maxRent?: number; maxTotalLivingCost?: number; minMonthlySavings?: number; maxCommuteMinutes?: number;

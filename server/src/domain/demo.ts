@@ -1,6 +1,6 @@
-import type { FinancialProfile } from "./types";
-import { addMonths, toISODate } from "./money";
-import { DISCRETIONARY_KEYS } from "./types";
+import type { FinancialProfile } from "./types.js";
+import { addMonths, toISODate } from "./money.js";
+import { DISCRETIONARY_KEYS } from "./types.js";
 
 /**
  * Demo journey: Ananya, 23, from Etawah (a tier-3 town in Uttar Pradesh). She earns ₹20,000 a month and spends very

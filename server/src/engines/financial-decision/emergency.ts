@@ -1,7 +1,7 @@
-import type { FinancialProfile, PlanningConfig } from "../../domain/types";
-import { resolveConfig } from "../../domain/config";
-import { round2, safeDiv } from "../../domain/money";
-import { calculateBudget } from "./budget";
+import type { FinancialProfile, PlanningConfig } from "../../domain/types.js";
+import { resolveConfig } from "../../domain/config.js";
+import { round2, safeDiv } from "../../domain/money.js";
+import { calculateBudget } from "./budget.js";
 
 export interface EmergencyFundResult {
   /** Target number of months of obligations to hold in reserve. */

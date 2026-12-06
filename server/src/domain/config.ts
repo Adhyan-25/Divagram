@@ -1,4 +1,4 @@
-import type { FinancialProfile, PlanningConfig } from "./types";
+import type { FinancialProfile, PlanningConfig } from "./types.js";
 
 /** Every threshold used by the planning rules lives here so rules are transparent and configurable.
  *  A profile may override any value through `profile.planningConfig`. */

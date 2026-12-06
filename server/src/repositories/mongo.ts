@@ -1,7 +1,7 @@
-import type { FinancialProfile } from "../domain/types";
-import type { RelocationSeed, Location } from "../engines/relocation/types";
-import type { LocationRepository, ProfileInput, ProfileRepository } from "./types";
-import { LocationModel, ProfileModel } from "../models";
+import type { FinancialProfile } from "../domain/types.js";
+import type { RelocationSeed, Location } from "../engines/relocation/types.js";
+import type { LocationRepository, ProfileInput, ProfileRepository } from "./types.js";
+import { LocationModel, ProfileModel } from "../models.js";
 import seedJson from "../data/relocation-seed.json";
 
 const seed = seedJson as unknown as RelocationSeed;

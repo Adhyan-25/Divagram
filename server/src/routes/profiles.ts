@@ -1,9 +1,9 @@
 import type { Router } from "express";
-import type { RouteContext } from "./context";
-import { HttpError, asyncHandler, parseBody } from "../middleware/http";
-import type { ProfileInput } from "../repositories/types";
-import { buildDemoProfile } from "../domain/demo";
-import * as S from "../validators/schemas";
+import type { RouteContext } from "./context.js";
+import { HttpError, asyncHandler, parseBody } from "../middleware/http.js";
+import type { ProfileInput } from "../repositories/types.js";
+import { buildDemoProfile } from "../domain/demo.js";
+import * as S from "../validators/schemas.js";
 
 /** Profiles: list, create, the demo, read, update, delete. */
 export function profileRoutes(r: Router, { repos, today, load, withState }: RouteContext) {

@@ -1,6 +1,6 @@
-import { monthsBetween, parseISODate } from "../../domain/money";
-import type { EvidenceCategory, EvidenceRecord, Location, Verification } from "./types";
-import { EVIDENCE_LABELS } from "./types";
+import { monthsBetween, parseISODate } from "../../domain/money.js";
+import type { EvidenceCategory, EvidenceRecord, Location, Verification } from "./types.js";
+import { EVIDENCE_LABELS } from "./types.js";
 
 export const EVIDENCE_MAX_AGE_MONTHS = 24;
 

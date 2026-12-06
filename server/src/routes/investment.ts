@@ -1,14 +1,14 @@
 import type { Router } from "express";
-import type { RouteContext } from "./context";
-import { HttpError, asyncHandler, parseBody } from "../middleware/http";
-import { resolveConfig } from "../domain/config";
-import { DomainError } from "../domain/errors";
-import { computeFinancialState } from "../engines/scenario-simulator/state";
-import { goalRequirement } from "../engines/investment-planning/goals";
-import { PROJECTION_DISCLOSURE, projectInvestment } from "../engines/investment-planning/projection";
-import { assessRisk } from "../engines/investment-planning/risk";
-import { judgeOptions, pastPerformance, OPTIONS_DISCLOSURE } from "../engines/investment-planning/options";
-import * as S from "../validators/schemas";
+import type { RouteContext } from "./context.js";
+import { HttpError, asyncHandler, parseBody } from "../middleware/http.js";
+import { resolveConfig } from "../domain/config.js";
+import { DomainError } from "../domain/errors.js";
+import { computeFinancialState } from "../engines/scenario-simulator/state.js";
+import { goalRequirement } from "../engines/investment-planning/goals.js";
+import { PROJECTION_DISCLOSURE, projectInvestment } from "../engines/investment-planning/projection.js";
+import { assessRisk } from "../engines/investment-planning/risk.js";
+import { judgeOptions, pastPerformance, OPTIONS_DISCLOSURE } from "../engines/investment-planning/options.js";
+import * as S from "../validators/schemas.js";
 
 /** Investment projections, goal plans and generic investment options. */
 export function investmentRoutes(r: Router, { today, load }: RouteContext) {

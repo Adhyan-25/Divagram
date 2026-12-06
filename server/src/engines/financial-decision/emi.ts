@@ -1,5 +1,5 @@
-import { DomainError } from "../../domain/errors";
-import { round2 } from "../../domain/money";
+import { DomainError } from "../../domain/errors.js";
+import { round2 } from "../../domain/money.js";
 
 export interface AmortRow { month: number; payment: number; interest: number; principal: number; balance: number }
 export interface LoanResult {

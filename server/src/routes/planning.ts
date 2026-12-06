@@ -1,12 +1,12 @@
 import type { Router } from "express";
-import type { RouteContext } from "./context";
+import type { RouteContext } from "./context.js";
 import { randomUUID } from "node:crypto";
-import { HttpError, asyncHandler, parseBody } from "../middleware/http";
-import type { FinancialProfile, Goal } from "../domain/types";
-import { computeFinancialState } from "../engines/scenario-simulator/state";
-import { allocateDiscretionary } from "../engines/adaptive-planning/spending";
-import { buildOverview } from "../services/overview";
-import * as S from "../validators/schemas";
+import { HttpError, asyncHandler, parseBody } from "../middleware/http.js";
+import type { FinancialProfile, Goal } from "../domain/types.js";
+import { computeFinancialState } from "../engines/scenario-simulator/state.js";
+import { allocateDiscretionary } from "../engines/adaptive-planning/spending.js";
+import { buildOverview } from "../services/overview.js";
+import * as S from "../validators/schemas.js";
 
 /** Overview, budget, emergency fund, spending plan and goals. */
 export function planningRoutes(r: Router, { today, load, save, withState }: RouteContext) {

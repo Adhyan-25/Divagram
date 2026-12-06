@@ -1,10 +1,10 @@
-import type { FinancialProfile, Insight, PlanningConfig } from "../../domain/types";
-import { inr, monthsBetween, parseISODate } from "../../domain/money";
-import type { BudgetResult } from "../financial-decision/budget";
-import type { EmergencyFundResult } from "../financial-decision/emergency";
-import type { GoalPlan } from "../investment-planning/allocation";
-import type { SavingsPlan } from "./savings-plan";
-import { comparePayoffStrategies } from "../financial-decision/debt-payoff";
+import type { FinancialProfile, Insight, PlanningConfig } from "../../domain/types.js";
+import { inr, monthsBetween, parseISODate } from "../../domain/money.js";
+import type { BudgetResult } from "../financial-decision/budget.js";
+import type { EmergencyFundResult } from "../financial-decision/emergency.js";
+import type { GoalPlan } from "../investment-planning/allocation.js";
+import type { SavingsPlan } from "./savings-plan.js";
+import { comparePayoffStrategies } from "../financial-decision/debt-payoff.js";
 
 export interface RuleContext {
   profile: FinancialProfile; budget: BudgetResult; emergency: EmergencyFundResult;

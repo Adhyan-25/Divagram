@@ -1,5 +1,5 @@
-import type { FinancialProfile } from "../domain/types";
-import type { Hub, Location } from "../engines/relocation/types";
+import type { FinancialProfile } from "../domain/types.js";
+import type { Hub, Location } from "../engines/relocation/types.js";
 
 export type ProfileInput = Omit<FinancialProfile, "id" | "createdAt" | "updatedAt">;
 export interface ProfileRepository {

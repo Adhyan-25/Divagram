@@ -1,7 +1,7 @@
-import type { FinancialProfile, Goal, PlanningConfig, Priority } from "../../domain/types";
-import { addMonths, monthsBetween, parseISODate, round2, sum, toISODate } from "../../domain/money";
-import { goalRequirement, projectCompletion, reachableTarget } from "./goals";
-import type { EmergencyFundResult } from "../financial-decision/emergency";
+import type { FinancialProfile, Goal, PlanningConfig, Priority } from "../../domain/types.js";
+import { addMonths, monthsBetween, parseISODate, round2, sum, toISODate } from "../../domain/money.js";
+import { goalRequirement, projectCompletion, reachableTarget } from "./goals.js";
+import type { EmergencyFundResult } from "../financial-decision/emergency.js";
 
 export type ItemKind = "upcoming" | "emergency" | "goal";
 export type ItemStatus = "achieved" | "on_track" | "delayed" | "unfunded" | "overdue";

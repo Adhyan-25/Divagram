@@ -1,6 +1,6 @@
-import type { FinancialProfile, Essentials } from "../../domain/types";
-import { ESSENTIAL_KEYS } from "../../domain/types";
-import { round2, safeDiv, sum } from "../../domain/money";
+import type { FinancialProfile, Essentials } from "../../domain/types.js";
+import { ESSENTIAL_KEYS } from "../../domain/types.js";
+import { round2, safeDiv, sum } from "../../domain/money.js";
 
 export type BudgetStatus = "no_income" | "commitment_deficit" | "savings_shortfall" | "ok";
 

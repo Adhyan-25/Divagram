@@ -1,12 +1,12 @@
 import type { Router } from "express";
-import type { RouteContext } from "./context";
-import { asyncHandler, parseBody } from "../middleware/http";
-import { runScenario } from "../engines/scenario-simulator/run";
-import { analysePurchase } from "../engines/financial-decision/purchase";
-import { compareOffers } from "../engines/financial-decision/job-offers";
-import { amortise, compareTenures, prepaymentEffect } from "../engines/financial-decision/emi";
-import { comparePayoffStrategies } from "../engines/financial-decision/debt-payoff";
-import * as S from "../validators/schemas";
+import type { RouteContext } from "./context.js";
+import { asyncHandler, parseBody } from "../middleware/http.js";
+import { runScenario } from "../engines/scenario-simulator/run.js";
+import { analysePurchase } from "../engines/financial-decision/purchase.js";
+import { compareOffers } from "../engines/financial-decision/job-offers.js";
+import { amortise, compareTenures, prepaymentEffect } from "../engines/financial-decision/emi.js";
+import { comparePayoffStrategies } from "../engines/financial-decision/debt-payoff.js";
+import * as S from "../validators/schemas.js";
 
 /** Purchase advisor, job offers, loans and repayment, what-if scenarios. */
 export function decisionRoutes(r: Router, { today, load }: RouteContext) {

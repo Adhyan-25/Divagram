@@ -1,7 +1,7 @@
-import type { FinancialProfile } from "../../domain/types";
-import { inr, monthsBetween, parseISODate, round2 } from "../../domain/money";
-import { applyOverrides, type ScenarioOverrides } from "./overrides";
-import { computeFinancialState, type FinancialState } from "./state";
+import type { FinancialProfile } from "../../domain/types.js";
+import { inr, monthsBetween, parseISODate, round2 } from "../../domain/money.js";
+import { applyOverrides, type ScenarioOverrides } from "./overrides.js";
+import { computeFinancialState, type FinancialState } from "./state.js";
 
 export interface GoalImpact {
   id: string; name: string; kind: string;

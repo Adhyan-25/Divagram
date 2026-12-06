@@ -1,5 +1,5 @@
-import type { IncomeStability, RiskTolerance } from "../../domain/types";
-import { round2 } from "../../domain/money";
+import type { IncomeStability, RiskTolerance } from "../../domain/types.js";
+import { round2 } from "../../domain/money.js";
 
 export const RISK_BANDS = ["capital_preservation", "conservative", "balanced", "growth"] as const;
 export type RiskBand = (typeof RISK_BANDS)[number];

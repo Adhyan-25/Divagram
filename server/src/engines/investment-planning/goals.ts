@@ -1,5 +1,5 @@
-import type { Goal } from "../../domain/types";
-import { addMonths, monthsBetween, parseISODate, round2, toISODate } from "../../domain/money";
+import type { Goal } from "../../domain/types.js";
+import { addMonths, monthsBetween, parseISODate, round2, toISODate } from "../../domain/money.js";
 
 export interface GoalRequirement {
   months: number;          // whole months to the deadline (can be <= 0)

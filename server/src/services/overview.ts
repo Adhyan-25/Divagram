@@ -1,6 +1,6 @@
-import type { FinancialProfile } from "../domain/types";
-import { inr, round2 } from "../domain/money";
-import type { FinancialState } from "../engines/scenario-simulator/state";
+import type { FinancialProfile } from "../domain/types.js";
+import { inr, round2 } from "../domain/money.js";
+import type { FinancialState } from "../engines/scenario-simulator/state.js";
 
 export interface NextAction { id: string; label: string; detail: string; to: string }
 export interface Overview {

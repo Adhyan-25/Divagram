@@ -1,8 +1,8 @@
-import type { Repositories, ProfileInput } from "../repositories/types";
-import type { FinancialProfile } from "../domain/types";
-import { HttpError } from "../middleware/http";
-import { computeFinancialState } from "../engines/scenario-simulator/state";
-import * as S from "../validators/schemas";
+import type { Repositories, ProfileInput } from "../repositories/types.js";
+import type { FinancialProfile } from "../domain/types.js";
+import { HttpError } from "../middleware/http.js";
+import { computeFinancialState } from "../engines/scenario-simulator/state.js";
+import * as S from "../validators/schemas.js";
 
 export interface Deps { repos: Repositories; now: () => Date }
 

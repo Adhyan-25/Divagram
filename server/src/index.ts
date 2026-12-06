@@ -1,10 +1,10 @@
 import "dotenv/config";
 import mongoose from "mongoose";
 import { fileURLToPath } from "node:url";
-import { createApp } from "./app";
-import { MemoryProfileRepository, SeedLocationRepository } from "./repositories/memory";
-import { MongoLocationRepository, MongoProfileRepository, seedLocations } from "./repositories/mongo";
-import type { Repositories } from "./repositories/types";
+import { createApp } from "./app.js";
+import { MemoryProfileRepository, SeedLocationRepository } from "./repositories/memory.js";
+import { MongoLocationRepository, MongoProfileRepository, seedLocations } from "./repositories/mongo.js";
+import type { Repositories } from "./repositories/types.js";
 
 const port = Number(process.env.PORT ?? 4000);
 const uri = process.env.MONGODB_URI?.trim();
@@ -14,7 +14,7 @@ async function buildRepos(): Promise<Repositories> {
   if (wanted === "mongo" && uri) {
     try {
       await mongoose.connect(uri, { serverSelectionTimeoutMS: 4000 });
-      const LocationModel = (await import("./models")).LocationModel;
+      const LocationModel = (await import("./models.js")).LocationModel;
       if ((await LocationModel.countDocuments()) === 0) console.log(`Seeded ${await seedLocations()} locations`);
       console.log("Using MongoDB");
       return { kind: "mongo", profiles: new MongoProfileRepository(), locations: new MongoLocationRepository() };

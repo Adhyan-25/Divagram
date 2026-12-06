@@ -1,7 +1,7 @@
-import type { PlanningConfig } from "../../domain/types";
-import { round2 } from "../../domain/money";
-import type { BudgetResult } from "../financial-decision/budget";
-import type { GoalPlan } from "../investment-planning/allocation";
+import type { PlanningConfig } from "../../domain/types.js";
+import { round2 } from "../../domain/money.js";
+import type { BudgetResult } from "../financial-decision/budget.js";
+import type { GoalPlan } from "../investment-planning/allocation.js";
 
 /**
  * Four DIFFERENT numbers that must not be confused:

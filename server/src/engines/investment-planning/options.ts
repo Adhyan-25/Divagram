@@ -1,6 +1,6 @@
-import { round2 } from "../../domain/money";
-import { CURRENT_FD_RANGE, MARKET_HISTORY, PPF_RATE_PCT, type MarketYear } from "../../data/market-history";
-import { RISK_BANDS, RISK_BAND_LABELS, type RiskBand } from "./risk";
+import { round2 } from "../../domain/money.js";
+import { CURRENT_FD_RANGE, MARKET_HISTORY, PPF_RATE_PCT, type MarketYear } from "../../data/market-history.js";
+import { RISK_BANDS, RISK_BAND_LABELS, type RiskBand } from "./risk.js";
 
 /**
  * Where money for a goal could be kept: broad, generic options (never a named product, never a stock tip), each judged

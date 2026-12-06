@@ -1,6 +1,6 @@
 import type { NextFunction, Request, Response, RequestHandler } from "express";
 import { ZodError, type ZodTypeAny } from "zod";
-import { DomainError } from "../domain/errors";
+import { DomainError } from "../domain/errors.js";
 
 export class HttpError extends Error {
   constructor(public status: number, public code: string, message: string, public details?: unknown) { super(message); }

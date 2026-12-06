@@ -1,6 +1,6 @@
-import type { DiscretionaryKey, SpendingPlanPrefs } from "../../domain/types";
-import { DISCRETIONARY_KEYS, DISCRETIONARY_LABELS } from "../../domain/types";
-import { round2, sum } from "../../domain/money";
+import type { DiscretionaryKey, SpendingPlanPrefs } from "../../domain/types.js";
+import { DISCRETIONARY_KEYS, DISCRETIONARY_LABELS } from "../../domain/types.js";
+import { round2, sum } from "../../domain/money.js";
 
 export interface SpendingItem {
   key: DiscretionaryKey; label: string; amount: number; sharePct: number;

@@ -1,10 +1,10 @@
 import { randomUUID } from "node:crypto";
 import { readFileSync, writeFileSync, mkdirSync, existsSync, renameSync, copyFileSync } from "node:fs";
 import { dirname } from "node:path";
-import type { FinancialProfile } from "../domain/types";
-import type { LocationRepository, ProfileInput, ProfileRepository } from "./types";
-import type { RelocationSeed } from "../engines/relocation/types";
-import seedJson from "../data/relocation-seed.json";
+import type { FinancialProfile } from "../domain/types.js";
+import type { LocationRepository, ProfileInput, ProfileRepository } from "./types.js";
+import type { RelocationSeed } from "../engines/relocation/types.js";
+import seedJson from "../data/relocation-seed.json" with { type: "json" };
 
 const seed = seedJson as unknown as RelocationSeed;
 

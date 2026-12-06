@@ -1,12 +1,12 @@
 import { Router } from "express";
-import { createContext, type Deps } from "./context";
-import { profileRoutes } from "./profiles";
-import { planningRoutes } from "./planning";
-import { decisionRoutes } from "./decisions";
-import { relocationRoutes } from "./relocation";
-import { investmentRoutes } from "./investment";
+import { createContext, type Deps } from "./context.js";
+import { profileRoutes } from "./profiles.js";
+import { planningRoutes } from "./planning.js";
+import { decisionRoutes } from "./decisions.js";
+import { relocationRoutes } from "./relocation.js";
+import { investmentRoutes } from "./investment.js";
 
-export type { Deps } from "./context";
+export type { Deps } from "./context.js";
 
 /** All API routes, mounted under /api. Each area lives in its own module. */
 export function createRouter(deps: Deps) {

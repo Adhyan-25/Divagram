@@ -1,12 +1,12 @@
-import type { FinancialProfile, Insight } from "../../domain/types";
-import { resolveConfig } from "../../domain/config";
-import { round2, sum } from "../../domain/money";
-import { calculateBudget, type BudgetResult } from "../financial-decision/budget";
-import { emergencyFundTarget, type EmergencyFundResult } from "../financial-decision/emergency";
-import { buildGoalPlan, type GoalPlan } from "../investment-planning/allocation";
-import { buildSavingsPlan, type SavingsPlan } from "../adaptive-planning/savings-plan";
-import { allocateDiscretionary, type SpendingAllocation } from "../adaptive-planning/spending";
-import { evaluateRules } from "../adaptive-planning/rules";
+import type { FinancialProfile, Insight } from "../../domain/types.js";
+import { resolveConfig } from "../../domain/config.js";
+import { round2, sum } from "../../domain/money.js";
+import { calculateBudget, type BudgetResult } from "../financial-decision/budget.js";
+import { emergencyFundTarget, type EmergencyFundResult } from "../financial-decision/emergency.js";
+import { buildGoalPlan, type GoalPlan } from "../investment-planning/allocation.js";
+import { buildSavingsPlan, type SavingsPlan } from "../adaptive-planning/savings-plan.js";
+import { allocateDiscretionary, type SpendingAllocation } from "../adaptive-planning/spending.js";
+import { evaluateRules } from "../adaptive-planning/rules.js";
 
 export interface FinancialState {
   today: string;

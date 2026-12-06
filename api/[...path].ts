@@ -1,7 +1,7 @@
 import type { Request, Response } from "express";
-import { createApp } from "../server/src/app";
-import { buildDemoProfile } from "../server/src/domain/demo";
-import { MemoryProfileRepository, SeedLocationRepository } from "../server/src/repositories/memory";
+import { createApp } from "../server/src/app.js";
+import { buildDemoProfile } from "../server/src/domain/demo.js";
+import { MemoryProfileRepository, SeedLocationRepository } from "../server/src/repositories/memory.js";
 
 // The public Vercel demo uses seeded, synthetic data and needs no Atlas account.
 // Memory is scoped to a warm function instance; each cold start gets a clean demo profile.

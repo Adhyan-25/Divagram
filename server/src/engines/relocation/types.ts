@@ -1,4 +1,4 @@
-import type { Range } from "../../domain/ranges";
+import type { Range } from "../../domain/ranges.js";
 
 export type AccommodationType = "sharing" | "studio" | "1bhk" | "2bhk";
 export const ACCOMMODATION_TYPES: AccommodationType[] = ["sharing", "studio", "1bhk", "2bhk"];

@@ -1,10 +1,10 @@
 import type { Router } from "express";
-import type { RouteContext } from "./context";
-import { HttpError, asyncHandler, parseBody } from "../middleware/http";
-import { computeAffordability, evaluateSelection, rankRelocation, type RelocationRequest } from "../engines/relocation/engine";
-import { summariseEvidence } from "../engines/relocation/evidence";
-import { ACCOMMODATION_LABELS, TRANSPORT_LABELS } from "../engines/relocation/types";
-import * as S from "../validators/schemas";
+import type { RouteContext } from "./context.js";
+import { HttpError, asyncHandler, parseBody } from "../middleware/http.js";
+import { computeAffordability, evaluateSelection, rankRelocation, type RelocationRequest } from "../engines/relocation/engine.js";
+import { summariseEvidence } from "../engines/relocation/evidence.js";
+import { ACCOMMODATION_LABELS, TRANSPORT_LABELS } from "../engines/relocation/types.js";
+import * as S from "../validators/schemas.js";
 
 /** Locations and the relocation planner. */
 export function relocationRoutes(r: Router, { repos, today, load }: RouteContext) {

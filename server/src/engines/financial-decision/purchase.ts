@@ -1,8 +1,8 @@
-import type { FinancialProfile } from "../../domain/types";
-import { resolveConfig } from "../../domain/config";
-import { addMonths, inr, parseISODate, round2, toISODate, monthsBetween } from "../../domain/money";
-import { runScenario, type GoalImpact } from "../scenario-simulator/run";
-import { amortise, calculateEmi } from "./emi";
+import type { FinancialProfile } from "../../domain/types.js";
+import { resolveConfig } from "../../domain/config.js";
+import { addMonths, inr, parseISODate, round2, toISODate, monthsBetween } from "../../domain/money.js";
+import { runScenario, type GoalImpact } from "../scenario-simulator/run.js";
+import { amortise, calculateEmi } from "./emi.js";
 
 export type Importance = "low" | "medium" | "high" | "essential";
 export interface PurchaseInput {

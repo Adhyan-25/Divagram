@@ -1,6 +1,6 @@
 // Money and date helpers. All amounts are INR rupees held as JS numbers; results are rounded
 // to 2 decimals only at the boundary of each engine (never mid-calculation).
-import { DomainError } from "./errors";
+import { DomainError } from "./errors.js";
 
 export const round2 = (n: number) => Math.round((n + Number.EPSILON) * 100) / 100;
 export const roundRupee = (n: number) => Math.round(n);

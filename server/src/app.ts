@@ -2,8 +2,8 @@ import express from "express";
 import { existsSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import cors from "cors";
-import { createRouter, type Deps } from "./routes";
-import { errorHandler, notFound } from "./middleware/http";
+import { createRouter, type Deps } from "./routes.js";
+import { errorHandler, notFound } from "./middleware/http.js";
 
 export function createApp(deps: Deps, opts: { corsOrigin?: string; serveClient?: boolean } = {}) {
   const app = express();

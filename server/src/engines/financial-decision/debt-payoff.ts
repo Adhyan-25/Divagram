@@ -1,6 +1,6 @@
-import type { Debt } from "../../domain/types";
-import { DomainError } from "../../domain/errors";
-import { round2, sum } from "../../domain/money";
+import type { Debt } from "../../domain/types.js";
+import { DomainError } from "../../domain/errors.js";
+import { round2, sum } from "../../domain/money.js";
 
 export type PayoffStrategy = "minimum_only" | "avalanche" | "snowball";
 export interface PayoffResult {
