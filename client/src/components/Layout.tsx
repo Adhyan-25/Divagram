@@ -1,4 +1,4 @@
-import { Suspense, useEffect, useState } from "react";
+import { Suspense, useEffect, useRef, useState } from "react";
 import { Outlet, useLocation } from "react-router-dom";
 import ErrorBoundary from "./ErrorBoundary";
 import { useProfile } from "../features/ProfileContext";
@@ -20,11 +20,40 @@ export default function Layout() {
     catch { return "light"; }
   });
   const { ready, error } = useProfile();
+  const latestPortfolioRequest = useRef(-1);
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
     document.documentElement.style.colorScheme = theme;
     try { localStorage.setItem("divagram-theme", theme); } catch { /* storage may be blocked */ }
   }, [theme]);
+  useEffect(() => {
+    const handlePortfolioTheme = (event: MessageEvent) => {
+      const message = event.data;
+      const trustedOrigin = event.origin === "https://adhyan-25.github.io"
+        || /^http:\/\/(localhost|127\.0\.0\.1):\d+$/.test(event.origin);
+      if (event.source !== window.parent || !trustedOrigin) return;
+      if (message?.type !== "portfolio:set-theme") return;
+      if ((message.theme !== "light" && message.theme !== "dark") || !Number.isInteger(message.requestId)) return;
+      if (message.requestId < latestPortfolioRequest.current) return;
+
+      latestPortfolioRequest.current = message.requestId;
+      document.documentElement.dataset.theme = message.theme;
+      document.documentElement.style.colorScheme = message.theme;
+      try { localStorage.setItem("divagram-theme", message.theme); } catch { /* storage may be blocked */ }
+      setTheme(message.theme);
+
+      // Acknowledge after React has rendered and the browser has had a paint opportunity.
+      window.requestAnimationFrame(() => window.requestAnimationFrame(() => {
+        if (latestPortfolioRequest.current !== message.requestId) return;
+        window.parent.postMessage(
+          { type: "portfolio:theme-applied", theme: message.theme, requestId: message.requestId },
+          event.origin,
+        );
+      }));
+    };
+    window.addEventListener("message", handlePortfolioTheme);
+    return () => window.removeEventListener("message", handlePortfolioTheme);
+  }, []);
   useEffect(() => { if (!open) return; const k = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false); window.addEventListener("keydown", k); return () => window.removeEventListener("keydown", k); }, [open]);
   return (
     <div className="min-h-screen lg:grid lg:grid-cols-[260px_1fr]">
