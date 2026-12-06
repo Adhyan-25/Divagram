@@ -52,6 +52,16 @@ export default function Layout() {
       }));
     };
     window.addEventListener("message", handlePortfolioTheme);
+    let parentOrigin: string | null = null;
+    try {
+      const candidate = new URL(document.referrer).origin;
+      if (candidate === "https://adhyan-25.github.io" || /^http:\/\/(localhost|127\.0\.0\.1):\d+$/.test(candidate)) {
+        parentOrigin = candidate;
+      }
+    } catch { /* direct visits have no portfolio referrer */ }
+    if (parentOrigin && window.parent !== window) {
+      window.parent.postMessage({ type: "portfolio:theme-ready" }, parentOrigin);
+    }
     return () => window.removeEventListener("message", handlePortfolioTheme);
   }, []);
   useEffect(() => { if (!open) return; const k = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false); window.addEventListener("keydown", k); return () => window.removeEventListener("keydown", k); }, [open]);
