@@ -14,7 +14,7 @@ async function buildRepos(): Promise<Repositories> {
   if (wanted === "mongo" && uri) {
     try {
       await mongoose.connect(uri, { serverSelectionTimeoutMS: 4000 });
-      const LocationModel = (await import("./models.js")).LocationModel;
+      const LocationModel = (await import("./models/index.js")).LocationModel;
       if ((await LocationModel.countDocuments()) === 0) console.log(`Seeded ${await seedLocations()} locations`);
       console.log("Using MongoDB");
       return { kind: "mongo", profiles: new MongoProfileRepository(), locations: new MongoLocationRepository() };

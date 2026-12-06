@@ -5,7 +5,11 @@ export class ApiError extends Error {
 async function call<T>(method: string, path: string, body?: unknown): Promise<T> {
   let res: Response;
   try {
-    res = await fetch(`/api${path}`, { method, headers: body ? { "Content-Type": "application/json" } : undefined, body: body ? JSON.stringify(body) : undefined });
+    const [pathname, search = ""] = path.split("?");
+    const url = import.meta.env.PROD
+      ? `/api/index?__path=${encodeURIComponent(pathname)}${search ? `&${search}` : ""}`
+      : `/api${path}`;
+    res = await fetch(url, { method, headers: body ? { "Content-Type": "application/json" } : undefined, body: body ? JSON.stringify(body) : undefined });
   } catch {
     throw new ApiError(0, "network", "Cannot reach the Divagram server. Is it running on port 4000?");
   }
