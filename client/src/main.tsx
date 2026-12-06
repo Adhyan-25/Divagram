@@ -5,6 +5,9 @@ import App from "./App";
 import { ProfileProvider } from "./features/ProfileContext";
 import { ToastProvider } from "./components/ui";
 import "./styles/index.css";
+import { blockCopying } from "./theme/copyProtection";
+
+blockCopying();
 
 ReactDOM.createRoot(document.getElementById("root")!).render(
   <React.StrictMode>

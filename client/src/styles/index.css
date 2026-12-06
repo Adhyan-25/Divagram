@@ -29,9 +29,21 @@
   --canvas-rgb: 251 251 253; --surface-rgb: 255 255 255; --sidebar-rgb: 236 244 233; --soft-rgb: 243 247 241; --ink-rgb: 31 37 35; --heading-rgb: 26 66 57;
   --muted-rgb: 107 113 110; --line-rgb: 236 236 239; --brand-rgb: 31 72 66; --brand-strong-rgb: 22 54 49; --brand-deep-rgb: 31 72 66; --brand-soft-rgb: 228 239 224;
   --lime-rgb: 188 244 157; --good-rgb: 44 106 43; --good-soft-rgb: 217 246 198; --warn-rgb: 138 90 0; --warn-soft-rgb: 251 239 207; --bad-rgb: 194 65 77; --bad-soft-rgb: 253 227 229;
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  --canvas: #121915; --surface: #1b241e; --sidebar: #1b2a22; --soft: #253229; --ink: #e6eee7; --heading: #d2e7d8; --muted: #a5b3a8; --line: #37483c;
+  --brand: #56866a; --brand-strong: #6a9d7c; --brand-deep: #284633; --brand-soft: #2a3c30; --lime: #bcf49d;
+  --good: #85d38c; --good-soft: #263d2b; --warn: #e3bd6f; --warn-soft: #3b3220; --bad: #ff8a91; --bad-soft: #3e282b;
+  --canvas-rgb: 18 25 21; --surface-rgb: 27 36 30; --sidebar-rgb: 27 42 34; --soft-rgb: 37 50 41; --ink-rgb: 230 238 231; --heading-rgb: 210 231 216;
+  --muted-rgb: 165 179 168; --line-rgb: 55 72 60; --brand-rgb: 86 134 106; --brand-strong-rgb: 106 157 124; --brand-deep-rgb: 40 70 51; --brand-soft-rgb: 42 60 48;
+  --lime-rgb: 188 244 157; --good-rgb: 133 211 140; --good-soft-rgb: 38 61 43; --warn-rgb: 227 189 111; --warn-soft-rgb: 59 50 32; --bad-rgb: 255 138 145; --bad-soft-rgb: 62 40 43;
+  color-scheme: dark;
 }
 
 html { background: var(--canvas); }
+html, body, body * { -webkit-user-select: none !important; user-select: none !important; }
 body { margin: 0; background: var(--canvas); color: var(--ink); font-family: "Urbanist", "Inter", system-ui, sans-serif; font-size: 15px; font-weight: 500; line-height: 1.55; -webkit-font-smoothing: antialiased; }
 h1 { font-weight: 700; letter-spacing: -0.01em; color: var(--heading); }
 h2, h3 { font-weight: 700; letter-spacing: -0.005em; color: var(--ink); }
