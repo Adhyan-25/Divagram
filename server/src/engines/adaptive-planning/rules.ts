@@ -47,7 +47,7 @@ export const RULES: Rule[] = [
     return { id: "goals_delayed", severity: "notice", title: `${late.length} goal${late.length > 1 ? "s" : ""} will miss the current deadline`, detail: `${late.map((l) => l.name).join(", ")}. Your goals together need ${inr(goalPlan.goalsRequired + goalPlan.emergencyRequired)} a month and ${inr(goalPlan.pool)} is available, so lower-priority goals wait. Open Goals to see alternatives.` };
   } },
 
-  { id: "short_term_goals", description: "Goals due within 6 months", evaluate: ({ profile, goalPlan, today }) => {
+  { id: "short_term_goals", description: "Goals due within 6 months", evaluate: ({ goalPlan, today }) => {
     const soon = goalPlan.items.filter((i) => i.kind === "goal" && i.status !== "achieved" && i.deadline && monthsBetween(today, parseISODate(i.deadline)) <= 6);
     if (!soon.length) return null;
     return { id: "short_term_goals", severity: "info", title: `${soon.length} short-term goal${soon.length > 1 ? "s" : ""} due within 6 months`, detail: soon.map((s) => `${s.name}: ${inr(s.required)} a month needed`).join("; ") + "." };

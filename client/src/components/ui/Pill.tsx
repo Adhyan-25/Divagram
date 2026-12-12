@@ -8,7 +8,7 @@ const statusMap: Record<string, { label: string; tone: keyof typeof pillTone }> 
 };
 export function StatusText({ status }: { status: string }) {
   const s = statusMap[status] ?? { label: status, tone: "neutral" as const };
-  return <span className={`pill ${pillTone[s.tone]}`}>{s.label}</span>;
+  return <Pill tone={s.tone}>{s.label}</Pill>;
 }
 export function Pill({ tone = "neutral", children }: { tone?: keyof typeof pillTone; children: ReactNode }) {
   return <span className={`pill ${pillTone[tone]}`}>{children}</span>;

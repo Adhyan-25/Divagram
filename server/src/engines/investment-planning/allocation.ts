@@ -72,7 +72,7 @@ export function buildGoalPlan(p: FinancialProfile, pool: number, emergency: Emer
     it.allocated = round2(Math.min(it.required, left));
     left -= it.allocated;
   }
-  for (const d of demands) finishItem(d.item, p, today, cfg);
+  for (const d of demands) finishItem(d.item, p, today);
 
   const items = demands.map((d) => d.item);
   const goalsRequired = sum(items.filter((i) => i.kind !== "emergency").map((i) => i.required));
@@ -87,7 +87,7 @@ export function buildGoalPlan(p: FinancialProfile, pool: number, emergency: Emer
   };
 }
 
-function finishItem(it: PlanItem, p: FinancialProfile, today: Date, cfg: PlanningConfig) {
+function finishItem(it: PlanItem, p: FinancialProfile, today: Date) {
   if (it.kind === "emergency") {
     const remaining = it.target - it.current;
     if (it.allocated <= 0) { it.status = "unfunded"; return; }
