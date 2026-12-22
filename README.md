@@ -2,6 +2,10 @@
 
 **Decisions, worked out.** Test a purchase, a job offer or a move against your real finances *before* you commit.
 
+<p align="center">
+  <img src="docs/media/demo.gif" width="880" alt="A demo profile switches between monthly and yearly totals, then opens goals, purchase planning and relocation.">
+</p>
+
 ## Quick start (one command)
 
 ```bash
